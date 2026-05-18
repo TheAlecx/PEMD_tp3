@@ -1,0 +1,36 @@
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.add-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  flex: 1 1 180px;
+}
+
+.add-form input:focus {
+  border-color: #3b82f6;
+}
+
+.add-form button {
+  padding: 0.55rem 1.4rem;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.add-form button:hover {
+  background: #2563eb;
+}

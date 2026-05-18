@@ -1,0 +1,29 @@
+services:
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile.prod
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./api
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  database:
+    image: mongo:6
+    volumes:
+      - database_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  database_data:
